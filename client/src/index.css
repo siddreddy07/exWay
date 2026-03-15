@@ -1,0 +1,533 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.06) 0%, transparent 35%),
+    radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.03) 0%, transparent 40%),
+    radial-gradient(circle at center, rgba(0, 0, 0, 0.95) 0%, #000 100%);
+  background-color: #000;
+  color: #e0e0e0;
+  font-family: 'Poppins', sans-serif;
+  .backdrop-blur-xl {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+}
+
+
+
+/* Hide scrollbar but keep scrolling functional */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+
+}
+
+
+
+.chat-background {background-color:#111;background-repeat:repeat;background-size:160px 160px;opacity:0.9;position:relative;}
+
+.chat-background::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(17, 17, 17, 0) 0%,
+    rgba(17, 17, 17, 0.6) 60%,
+    rgba(17, 17, 17, 0.9) 100%
+  );
+  pointer-events: none; /* keeps clicks working */
+}
+
+
+
+/* Sleek dark scrollbar (thumb only) */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px; /* very thin */
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent; /* hide track */
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #27272a; /* zinc-800 */
+  border-radius: 9999px;     /* rounded edge */
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: #3f3f46; /* zinc-700 on hover */
+}
+
+/* Firefox support */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #222224 transparent; /* thumb color, transparent background */
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   AI CARD — PRODUCTION GRADE (ZERO-GAP + BEAUTIFUL SOURCES)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.ai-card {
+  color: #e4e4e7;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.45;
+
+  /* Layout & spacing */
+  padding: 0.5rem 0;           /* remove horizontal padding */
+  margin: 0;                   /* reset default margins if any */
+  width: 100%;                 /* make content fill container width */
+  max-width: 100%;             /* prevent overflow inside rounded bubble */
+  display: block;
+
+  /* Text & wrapping */    /* handle long words */
+  overflow-wrap: break-word;
+  text-align: left;
+
+  /* Safety for HTML inside */
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TABLES — Clean, Compact, and Responsive
+   ═══════════════════════════════════════════════════════════════════════════ */
+.ai-card table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.88rem;
+  color: #e4e4e7;
+  background: rgba(24, 24, 27, 0.4);
+  border: 1px solid #27272a;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.ai-card th,
+.ai-card td {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #27272a;
+  vertical-align: middle;
+}
+
+.ai-card th {
+  background: rgba(99, 102, 241, 0.15); /* indigo tint */
+  color: #93c5fd;
+  font-weight: 600;
+}
+
+.ai-card tr:last-child td {
+  border-bottom: none;
+}
+
+.ai-card td code {
+  font-size: 0.8rem;
+  background: rgba(96, 165, 250, 0.08);
+  border: 1px solid rgba(96, 165, 250, 0.15);
+  border-radius: 4px;
+  color: #7dd3fc;
+  padding: 1px 4px;
+}
+
+/* Responsive scroll on smaller screens */
+@media (max-width: 640px) {
+  .ai-card table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+
+.ai-card blockquote {
+  margin: 1.5rem 1.0rem;
+  padding: 1.25rem 1.5rem;
+  border-left: 6px solid #6366f1; /* indigo-500 */
+  color: #ffffff; /* gray-700 */
+  font-style: italic;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+
+@media (max-width: 768px) {
+  .ai-card blockquote {
+    margin: 1rem 0.5rem;
+    padding: 0.75rem 1rem;
+    border-left-width: 4px;
+    font-size: 0.85rem; /* slightly smaller text */
+  }
+}
+
+@media (max-width: 480px) {
+  .ai-card blockquote {
+    margin: 0.75rem 0.4rem;
+    padding: 0.6rem 0.8rem;
+    border-left-width: 3px;
+    font-size: 0.82rem;
+  }
+}
+
+
+.ai-card img {
+  display: block;
+  margin: 1.5rem auto;             /* center the image */
+  border-radius: 0.75rem;          /* smooth rounded edges */
+  max-width: 100%;                 /* responsive */
+  height: auto;                    /* maintain aspect ratio */
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* soft shadow */
+  border: 1px solid rgba(99, 102, 241, 0.2); /* subtle indigo border */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ai-card img:hover {
+  transform: scale(1.03);          /* small zoom on hover */
+  box-shadow: 0 8px 25px rgba(99,102,241,0.25);
+}
+
+
+.ai-card blockquote::before {
+  content: "“";
+  font-size: 2.5rem;
+  line-height: 0;
+  margin-right: 0.3rem;
+  color: #6366f1;
+  vertical-align: -0.5rem;
+}
+
+/* 🔥 Reset all internal spacing — complete control */
+.ai-card * {
+  box-sizing: border-box;
+}
+
+/* Headings */
+.ai-card h1,
+.ai-card h2,
+.ai-card h3 {
+  color: #60a5fa;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.ai-card h1 {
+  font-size: 1.2rem;
+}
+.ai-card h2 {
+  font-size: 1.05rem;
+  color: #60a5fa;
+}
+.ai-card h3 {
+  font-size: 0.95rem;
+  color: #93c5fd;
+}
+
+/* Paragraphs */
+.ai-card p {
+  color: #d4d4d8;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* 🔹 Clean, minimal code block style matching ai-card */
+.ai-card pre {
+  background: #0f0f11;
+  border: 1px solid #27272a;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin: 0.75rem 0;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #e4e4e7;
+  overflow-x: auto;
+  white-space: pre-wrap; /* wrap long code instead of scrolling */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+/* remove double background inside */
+.ai-card pre code {
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  border: none;
+  color: inherit;
+}
+
+
+/* Lists */
+.ai-card ul,
+.ai-card ol {
+  list-style-position: inside;
+  color: #d4d4d8;
+}
+.ai-card li {
+  font-size: 0.9rem;
+  margin-top: 0.15rem !important;
+}
+
+/* Inline code */
+.ai-card code {
+  font-family: "JetBrains Mono", monospace;
+  background: rgba(96, 165, 250, 0.1);
+  border: 1px solid rgba(96, 165, 250, 0.15);
+  border-radius: 4px;
+  color: #7dd3fc;
+  padding: 1px 4px;
+  font-size: 0.85em;
+}
+
+/* Divider — clean line, zero-gap */
+.ai-card hr,
+.ai-card .divider {
+  border: none;
+  border-top: 1px solid #1f1f22;
+  margin: 0 !important;
+  height: 0;
+}
+
+/* Highlight box */
+.ai-card .highlight-box {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.08), rgba(147, 51, 234, 0.08));
+  border-left: 3px solid #3b82f6;
+  border-radius: 4px;
+  padding: 6px 8px;
+  color: #e5e5e5;
+  font-size: 0.88rem;
+}
+
+/* Micro-spacing rules (ultra-compact but readable) */
+.ai-card h2 + p,
+.ai-card h3 + p,
+.ai-card p + ul,
+.ai-card ul + p,
+.ai-card ul + ul {
+  margin-top: 0.25rem !important;
+}
+.ai-card hr + h2,
+.ai-card hr + h3 {
+  margin-top: 0.3rem !important;
+}
+
+/* Remove top/bottom outer spacing entirely */
+.ai-card > *:first-child {
+  margin-top: 0 !important;
+}
+.ai-card > *:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SOURCE CARDS — Beautiful & Compact (from your snippet)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.ai-card .sources,
+.ai-card .sources-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  border-top: 1px solid #27272a;
+  padding-top: 0.45rem !important;
+}
+
+.ai-card .source-card:hover {
+  background: #27272a;
+  color: #e4e4e7;
+  transform: translateY(-0.5px);
+}
+
+
+.ai-card .source-card {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #18181b;
+  border-radius: 16px;
+
+  /* Reduce all unwanted space */
+  padding: 2px 8px;               /* compact vertical space */
+  line-height: 1;                 /* reset inherited line-height */
+  height: 22px;                   /* force consistent height */
+
+  font-size: 0.8rem;
+  color: #a1a1aa;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  vertical-align: middle;         /* prevents inline vertical gaps */
+  box-sizing: border-box;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE DESIGN
+   ═══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 640px) {
+  .ai-card {
+    padding: 0.08rem 0rem;
+    border-radius: 8px;
+  }
+
+  .ai-card h1 {
+    font-size: 1.1rem;
+  }
+  .ai-card h2 {
+    font-size: 1rem;
+  }
+  .ai-card h3 {
+    font-size: 0.9rem;
+  }
+
+  .ai-card p,
+  .ai-card li {
+    font-size: 0.85rem;
+  }
+
+  .ai-card .source-card,
+  .ai-card .sources li {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.4rem 0.3rem 0.1rem;
+    max-width: 150px;
+  }
+}
+
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+}
+
+:root {
+  --radius: 0.625rem;
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+
+}
+
+.dark {
+  --background: oklch(26.968% 0.00147 16.1);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(23.503% 0.00003 271.152);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(60.999% 0.00007 271.152 / 0.1);
+  --sidebar-ring: oklch(0.556 0 0);
+
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+
+  }
+  body {
+    @apply bg-background text-foreground;
+
+  }
+
+}
+
